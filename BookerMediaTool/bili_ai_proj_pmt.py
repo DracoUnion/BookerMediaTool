@@ -1,9 +1,18 @@
 SEARCH_KEYWORDS = [
+    'ai 破甲',
     'ai 游戏',
     'ai 项目',
     'ai 应用',
     'ai 软件',
     'ai 网站',
+    'ai 玄学',
+    'token 游戏',
+    'token 项目',
+    'token 应用',
+    'token 软件',
+    'token 网站',
+    'token 玄学',
+
 ]
 
 FILTER_SYSTEM_PROMPT = '''
