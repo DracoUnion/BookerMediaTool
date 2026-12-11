@@ -355,7 +355,7 @@ ASPECT_3_4 = {"gpt-image-1": "1024x1536", "dall-e-3": "1024x1792"}
 
 def generate_series(prompts: dict[str, str], output_dir: Path,
                     args, size: str | None = None) -> list[bytes]:
-    llm = OpenAIClient.from_args(args)
+    tti_client = OpenAIClient(api_key=args.tti_key, base_url=args.tti_host)
     if size is None:
         size = ASPECT_3_4.get(args.model, "1024x1536")
 
@@ -367,7 +367,7 @@ def generate_series(prompts: dict[str, str], output_dir: Path,
         img_name = name[:-3] + ".png"
         out_path = output_dir / img_name
         logger.info(f"[{i + 1}/{len(prompts)}] {img_name}")
-        img = llm.call_tti_retry(prompt, args.tti_model, size, ref_img, args.retry)
+        img = tti_client.call_tti_retry(prompt, args.tti_model, size, ref_img, args.retry)
         logger.info(f"[OK] {img_name} ({len(img) / 1024:.0f} KB)")
         out_path.write_bytes(img, encoding='utf8')
         results.append(img)

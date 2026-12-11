@@ -29,6 +29,10 @@ class ZhanshimianAgent:
         self.model = args.model or 'gpt-image-1'
         self.size = getattr(args, 'size', '1024x1024')
         self.llm = OpenAIClient.from_args(self.args)
+        self.tti_client = OpenAIClient(
+            api_key=self.args.tti_key,
+            base_url=self.args.tti_host,
+        )
 
     def fuse_one(self, face_b64: str, scene_path: str, out_path: str) -> FaceFusionResult:
         """融合单张场景照片。"""
@@ -42,7 +46,7 @@ class ZhanshimianAgent:
                 "匹配场景的光照方向、阴影、色调、透视角度；"
                 "融合后画面自然无痕迹，像真实拍摄一样。"
             )
-            img_bytes = self.llm.call_tti_retry(
+            img_bytes = self.tti_client.call_tti_retry(
                 prompt, self.model,
                 size=self.size,
                 ref_img=base64.b64decode(face_b64),  # 参考人脸
