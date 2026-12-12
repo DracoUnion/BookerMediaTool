@@ -367,7 +367,10 @@ def generate_series(prompts: dict[str, str], output_dir: Path,
         img_name = name[:-3] + ".png"
         out_path = output_dir / img_name
         logger.info(f"[{i + 1}/{len(prompts)}] {img_name}")
-        img = tti_client.call_tti_retry(prompt, args.tti_model, size, ref_img, args.retry)
+        if ref_img is None:
+            img = tti_client.call_tti_retry(prompt, args.tti_model, size, args.retry)
+        else:
+            img = tti_client.call_iti_retry(prompt, args.tti_model, [ref_img], size, args.retry)
         logger.info(f"[OK] {img_name} ({len(img) / 1024:.0f} KB)")
         out_path.write_bytes(img, encoding='utf8')
         results.append(img)

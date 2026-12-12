@@ -46,10 +46,10 @@ class ZhanshimianAgent:
                 "匹配场景的光照方向、阴影、色调、透视角度；"
                 "融合后画面自然无痕迹，像真实拍摄一样。"
             )
-            img_bytes = self.tti_client.call_tti_retry(
+            img_bytes = self.tti_client.call_iti_retry(
                 prompt, self.model,
+                ref_imgs=[base64.b64decode(face_b64)],  # 参考人脸
                 size=self.size,
-                ref_img=base64.b64decode(face_b64),  # 参考人脸
                 retry=self.args.retry,
                 nothrow=False,
             )
