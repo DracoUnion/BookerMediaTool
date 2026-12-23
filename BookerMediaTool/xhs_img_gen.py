@@ -18,7 +18,7 @@ from .xhs_img_models import (
     AudienceProfile, ContentAnalysis,
     STYLES, LAYOUTS, PALETTES, PRESETS, AUTO_SELECTION_TABLE,
 )
-from .util import ext_code_block
+from .util import ext_code_block, create_tti_client
 from .openai import OpenAIClient
 
 logger = logging.getLogger(__name__)
@@ -355,7 +355,7 @@ ASPECT_3_4 = {"gpt-image-1": "1024x1536", "dall-e-3": "1024x1792"}
 
 def generate_series(prompts: dict[str, str], output_dir: Path,
                     args, size: str | None = None) -> list[bytes]:
-    tti_client = OpenAIClient(api_key=args.tti_key, base_url=args.tti_host)
+    tti_client = create_tti_client(args)
     if size is None:
         size = ASPECT_3_4.get(args.model, "1024x1536")
 

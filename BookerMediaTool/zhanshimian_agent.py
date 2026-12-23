@@ -10,7 +10,7 @@ from typing import List, Optional
 
 from .openai import OpenAIClient
 from .zhanshimian_models import FaceFusionInput, FaceFusionResult, FaceFusionOutput
-from .util import write_text
+from .util import write_text, create_tti_client
 
 logger = logging.getLogger(__name__)
 
@@ -29,10 +29,7 @@ class ZhanshimianAgent:
         self.model = args.model or 'gpt-image-1'
         self.size = getattr(args, 'size', '1024x1024')
         self.llm = OpenAIClient.from_args(self.args)
-        self.tti_client = OpenAIClient(
-            api_key=self.args.tti_key,
-            base_url=self.args.tti_host,
-        )
+        self.tti_client = create_tti_client(self.args)
 
     def fuse_one(self, face_b64: str, scene_path: str, out_path: str) -> FaceFusionResult:
         """融合单张场景照片。"""
