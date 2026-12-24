@@ -15,7 +15,7 @@ class JikeArtAgent:
     """封装即刻发布文案生成的 LLM 调用。"""
 
     def __init__(self, args):
-        self.model = args.model
+        self.model = args.oai_model
         self.args = args
         self.llm = OpenAIClient.from_args(self.args)
 

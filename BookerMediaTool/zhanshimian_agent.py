@@ -26,7 +26,7 @@ class ZhanshimianAgent:
 
     def __init__(self, args):
         self.args = args
-        self.model = args.model or 'gpt-image-1'
+        self.model = args.oai_model or 'gpt-image-1'
         self.size = getattr(args, 'size', '1024x1024')
         self.llm = OpenAIClient.from_args(self.args)
         self.tti_client = create_tti_client(self.args)

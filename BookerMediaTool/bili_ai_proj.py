@@ -76,7 +76,7 @@ class BiliAiProjOrchestrator:
             '',
             f'> 生成时间：{now}',
             f'> 数据来源：B站搜索（关键词：{keywords} · 按发布时间倒序 · 每词取前 {self.args.pages} 页 · 共 {total_candidates} 个候选）',
-            f'> 筛选方式：大模型精选（{self.args.model}）',
+            f'> 筛选方式：大模型精选（{self.args.oai_model}）',
             '',
             '---',
             '',

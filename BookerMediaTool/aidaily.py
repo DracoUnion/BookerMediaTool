@@ -664,7 +664,7 @@ class AidailyOrchestrator:
         called = cached = failed = 0
 
         def job(i: int, a: DedupedArticle):
-            key = md5(a.id + prompt_version + args.model + (args.host or ''))
+            key = md5(a.id + prompt_version + args.oai_model + (args.oai_host or ''))
             fpath = path.join(self.cache_dir, key + '.yaml')
             if not no_cache:
                 hit = read_yaml_model(fpath, Enrichment)
@@ -996,7 +996,7 @@ def aidaily_hdl(args):  # pragma: no cover - 由 __main__ 调用，进程由 sys
     except _ArgError:
         sys.exit(2)
     # enrich/all 阶段需要 API Key（dry-run 除外）
-    if args.stage in ('enrich', 'all') and not args.dry_run and not args.key:
+    if args.stage in ('enrich', 'all') and not args.dry_run and not args.oai_key:
         logger.error('未提供 API Key（-k 或环境变量 OPENAI_API_KEY），无法运行 enrich 阶段')
         sys.exit(2)
     try:

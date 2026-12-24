@@ -50,7 +50,7 @@ class BiliAiProjAgent:
           '(KHTML, like Gecko) Chrome/120.0 Safari/537.36')
 
     def __init__(self, args):
-        self.model = args.model
+        self.model = args.oai_model
         self.args = args
         self.pj_dir = path.abspath(args.output)
         self.asset_dir = path.join(self.pj_dir, 'asset')

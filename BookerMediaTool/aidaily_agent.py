@@ -51,7 +51,7 @@ class AidailyAgent:
         logger.debug('enrich one: source=%s title=%s', article.source, article.title)
         return self.client.call_llm_retry(
             msgs,
-            self.args.model,
+            self.args.oai_model,
             retry=getattr(self.args, 'retry', 10),
             temp=getattr(self.args, 'temp', 1),
             max_tokens=getattr(self.args, 'llm_max_tokens', 512),

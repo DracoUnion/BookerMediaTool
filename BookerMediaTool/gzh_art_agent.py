@@ -14,7 +14,7 @@ class GzhArtAgent:
     """封装公众号出稿（素材 → 文章 Markdown）的 LLM 调用。"""
 
     def __init__(self, args):
-        self.model = args.model
+        self.model = args.oai_model
         self.args = args
         self.llm = OpenAIClient.from_args(self.args)
 

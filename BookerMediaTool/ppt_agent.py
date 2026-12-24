@@ -46,7 +46,7 @@ class PptAgent:
 
     def __init__(self, args) -> None:
         self.args = args
-        self.model = args.model
+        self.model = args.oai_model
         self.llm = OpenAIClient.from_args(args)
         # 项目输出目录（素材/参考读取、缓存与写盘都在这里）
         self.assets_dir = d('ppt_assets')
@@ -73,7 +73,7 @@ class PptAgent:
     def _json(self, schema: Type[BaseModel], prompt: str, args) -> BaseModel:
         """调用 LLM 并把 ```json 代码块解析为 pydantic 对象。"""
         return self.llm.ask_chatgpt_retry(
-            prompt, args.model, args,
+            prompt, args.oai_model, args,
             parse_output=lambda s: parse_obj_as(
                 schema, json.loads(ext_code_block(s))
             ),
@@ -82,7 +82,7 @@ class PptAgent:
     def _text(self, prompt: str, args) -> str:
         """调用 LLM 并提取 [content]...[/content] 中的正文。"""
         return self.llm.ask_chatgpt_retry(
-            prompt, args.model, args,
+            prompt, args.oai_model, args,
             parse_output=ext_cont_block,
         )
 

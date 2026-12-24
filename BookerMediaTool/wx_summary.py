@@ -409,7 +409,7 @@ def ask_summary(llm, group_name, content, args, merge=False):
     """调用 LLM 生成一段总结文本。"""
     pmt = WX_MERGE_PMT if merge else WX_SUMMARY_PMT
     ques = render_prompt(pmt, group=group_name, content=content)
-    return llm.ask_chatgpt_retry(ques, args.model, args).strip()
+    return llm.ask_chatgpt_retry(ques, args.oai_model, args).strip()
 
 
 def summarize_group(llm, group_name, lines, args):
@@ -468,7 +468,7 @@ def synthesize_cross(llm, summaries, args):
         return '（仅一个 AI 群，无需跨群综合）'
     content = '\n\n'.join('### %s\n%s' % (n, s) for n, s in valid.items())
     ques = render_prompt(WX_SYNTH_PMT, content=content)
-    return llm.ask_chatgpt_retry(ques, args.model, args).strip()
+    return llm.ask_chatgpt_retry(ques, args.oai_model, args).strip()
 
 
 # ── 输出 ──────────────────────────────────────────────────────────────

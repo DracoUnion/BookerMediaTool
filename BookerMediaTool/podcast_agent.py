@@ -15,7 +15,7 @@ class PodcastAgent:
     """封装播客脚本与小宇宙文案生成的 LLM 调用。"""
 
     def __init__(self, args):
-        self.model = args.model
+        self.model = args.oai_model
         self.args = args
         self.llm = OpenAIClient.from_args(self.args)
 

@@ -357,13 +357,13 @@ def generate_series(prompts: dict[str, str], output_dir: Path,
                     args, size: str | None = None) -> list[bytes]:
     tti_client = create_tti_client(args)
     if size is None:
-        size = ASPECT_3_4.get(args.model, "1024x1536")
+        size = ASPECT_3_4.get(args.oai_model, "1024x1536")
 
     results: list[bytes] = []
     ref_img: bytes | None = None
 
     for i, (name, prompt) in enumerate(prompts.items()):
-        logger.info(f"生成中... model={args.model}, size={size}")
+        logger.info(f"生成中... model={args.oai_model}, size={size}")
         img_name = name[:-3] + ".png"
         out_path = output_dir / img_name
         logger.info(f"[{i + 1}/{len(prompts)}] {img_name}")

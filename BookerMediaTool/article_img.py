@@ -48,7 +48,7 @@ class ArticleImgAgent:
     """封装配图规划与配图内容生成的 LLM 调用。"""
 
     def __init__(self, args):
-        self.model = args.model
+        self.model = args.oai_model
         self.args = args
         self.llm = OpenAIClient.from_args(self.args)
 
